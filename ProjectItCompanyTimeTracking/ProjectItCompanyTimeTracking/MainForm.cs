@@ -53,8 +53,11 @@ namespace ProjectItCompanyTimeTracking
 
 		private void menuTimeRecords_Click(object sender, EventArgs e)
 		{
-			MessageBox.Show("Форма «Учет времени» будет добавлена на следующем шаге.",
-				"В разработке", MessageBoxButtons.OK, MessageBoxIcon.Information);
+			var timeRecordRepository = _container.Resolve<ITimeRecordRepository>();
+			var specialistRepository = _container.Resolve<ISpecialistRepository>();
+			var projectRepository = _container.Resolve<IProjectRepository>();
+			var form = new TimeRecordListForm(timeRecordRepository, specialistRepository, projectRepository);
+			form.ShowDialog();
 		}
 
 		private void menuReports_Click(object sender, EventArgs e)
