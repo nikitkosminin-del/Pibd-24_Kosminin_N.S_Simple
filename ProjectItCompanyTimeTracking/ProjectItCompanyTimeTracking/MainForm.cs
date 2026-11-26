@@ -29,20 +29,26 @@ namespace ProjectItCompanyTimeTracking
 
 		private void menuSpecialists_Click(object sender, EventArgs e)
 		{
-			MessageBox.Show("Форма справочника «Специалисты» будет добавлена на следующем шаге.",
-				"В разработке", MessageBoxButtons.OK, MessageBoxIcon.Information);
+			var specialistRepository = _container.Resolve<ISpecialistRepository>();
+			var positionRepository = _container.Resolve<IPositionRepository>();
+			var form = new SpecialistListForm(specialistRepository, positionRepository);
+			form.ShowDialog();
 		}
 
 		private void menuProjects_Click(object sender, EventArgs e)
 		{
-			MessageBox.Show("Форма справочника «Проекты» будет добавлена на следующем шаге.",
-				"В разработке", MessageBoxButtons.OK, MessageBoxIcon.Information);
+			var repository = _container.Resolve<IProjectRepository>();
+			var form = new ProjectListForm(repository);
+			form.ShowDialog();
 		}
 
 		private void menuAssignments_Click(object sender, EventArgs e)
 		{
-			MessageBox.Show("Форма «Назначения на проекты» будет добавлена на следующем шаге.",
-				"В разработке", MessageBoxButtons.OK, MessageBoxIcon.Information);
+			var assignmentRepository = _container.Resolve<IProjectAssignmentRepository>();
+			var specialistRepository = _container.Resolve<ISpecialistRepository>();
+			var projectRepository = _container.Resolve<IProjectRepository>();
+			var form = new ProjectAssignmentListForm(assignmentRepository, specialistRepository, projectRepository);
+			form.ShowDialog();
 		}
 
 		private void menuTimeRecords_Click(object sender, EventArgs e)
