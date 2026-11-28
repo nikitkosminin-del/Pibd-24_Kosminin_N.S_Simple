@@ -28,8 +28,6 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			lblId = new Label();
-			txtId = new TextBox();
 			lblTitle = new Label();
 			txtTitle = new TextBox();
 			lblRate = new Label();
@@ -39,26 +37,10 @@
 			((System.ComponentModel.ISupportInitialize)numBaseHourlyRate).BeginInit();
 			SuspendLayout();
 			// 
-			// lblId
-			// 
-			lblId.AutoSize = true;
-			lblId.Location = new Point(20, 8);
-			lblId.Name = "lblId";
-			lblId.Size = new Size(34, 25);
-			lblId.TabIndex = 0;
-			lblId.Text = "ID:";
-			// 
-			// txtId
-			// 
-			txtId.Location = new Point(60, 8);
-			txtId.Name = "txtId";
-			txtId.Size = new Size(150, 31);
-			txtId.TabIndex = 1;
-			// 
 			// lblTitle
 			// 
 			lblTitle.AutoSize = true;
-			lblTitle.Location = new Point(16, 63);
+			lblTitle.Location = new Point(16, 24);
 			lblTitle.Name = "lblTitle";
 			lblTitle.Size = new Size(94, 25);
 			lblTitle.TabIndex = 2;
@@ -66,7 +48,7 @@
 			// 
 			// txtTitle
 			// 
-			txtTitle.Location = new Point(116, 63);
+			txtTitle.Location = new Point(116, 24);
 			txtTitle.Name = "txtTitle";
 			txtTitle.Size = new Size(150, 31);
 			txtTitle.TabIndex = 3;
@@ -74,7 +56,7 @@
 			// lblRate
 			// 
 			lblRate.AutoSize = true;
-			lblRate.Location = new Point(16, 127);
+			lblRate.Location = new Point(16, 81);
 			lblRate.Name = "lblRate";
 			lblRate.Size = new Size(133, 25);
 			lblRate.TabIndex = 4;
@@ -83,7 +65,7 @@
 			// numBaseHourlyRate
 			// 
 			numBaseHourlyRate.DecimalPlaces = 2;
-			numBaseHourlyRate.Location = new Point(20, 164);
+			numBaseHourlyRate.Location = new Point(16, 109);
 			numBaseHourlyRate.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
 			numBaseHourlyRate.Name = "numBaseHourlyRate";
 			numBaseHourlyRate.Size = new Size(180, 31);
@@ -120,8 +102,6 @@
 			Controls.Add(lblRate);
 			Controls.Add(txtTitle);
 			Controls.Add(lblTitle);
-			Controls.Add(txtId);
-			Controls.Add(lblId);
 			FormBorderStyle = FormBorderStyle.FixedDialog;
 			MaximizeBox = false;
 			MinimizeBox = false;
@@ -134,9 +114,6 @@
 		}
 
 		#endregion
-
-		private Label lblId;
-		private TextBox txtId;
 		private Label lblTitle;
 		private TextBox txtTitle;
 		private Label lblRate;

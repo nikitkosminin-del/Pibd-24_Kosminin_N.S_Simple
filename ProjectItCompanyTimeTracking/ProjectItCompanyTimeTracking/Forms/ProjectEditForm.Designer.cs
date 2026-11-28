@@ -105,6 +105,7 @@
 			MaximizeBox = false;
 			MinimizeBox = false;
 			Name = "ProjectEditForm";
+			StartPosition = FormStartPosition.CenterScreen;
 			Text = "Проект";
 			ResumeLayout(false);
 			PerformLayout();

@@ -28,8 +28,6 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			lblId = new Label();
-			txtId = new TextBox();
 			lblFullName = new Label();
 			txtFullName = new TextBox();
 			lblPosition = new Label();
@@ -41,27 +39,10 @@
 			((System.ComponentModel.ISupportInitialize)numBonusPercent).BeginInit();
 			SuspendLayout();
 			// 
-			// lblId
-			// 
-			lblId.AutoSize = true;
-			lblId.Location = new Point(21, 24);
-			lblId.Name = "lblId";
-			lblId.Size = new Size(34, 25);
-			lblId.TabIndex = 0;
-			lblId.Text = "ID:";
-			// 
-			// txtId
-			// 
-			txtId.Location = new Point(61, 24);
-			txtId.Name = "txtId";
-			txtId.ReadOnly = true;
-			txtId.Size = new Size(150, 31);
-			txtId.TabIndex = 1;
-			// 
 			// lblFullName
 			// 
 			lblFullName.AutoSize = true;
-			lblFullName.Location = new Point(18, 79);
+			lblFullName.Location = new Point(12, 26);
 			lblFullName.Name = "lblFullName";
 			lblFullName.Size = new Size(56, 25);
 			lblFullName.TabIndex = 2;
@@ -69,7 +50,7 @@
 			// 
 			// txtFullName
 			// 
-			txtFullName.Location = new Point(80, 76);
+			txtFullName.Location = new Point(74, 26);
 			txtFullName.Name = "txtFullName";
 			txtFullName.Size = new Size(150, 31);
 			txtFullName.TabIndex = 3;
@@ -77,7 +58,7 @@
 			// lblPosition
 			// 
 			lblPosition.AutoSize = true;
-			lblPosition.Location = new Point(12, 130);
+			lblPosition.Location = new Point(12, 86);
 			lblPosition.Name = "lblPosition";
 			lblPosition.Size = new Size(106, 25);
 			lblPosition.TabIndex = 4;
@@ -87,7 +68,7 @@
 			// 
 			cmbPosition.DropDownStyle = ComboBoxStyle.DropDownList;
 			cmbPosition.FormattingEnabled = true;
-			cmbPosition.Location = new Point(124, 130);
+			cmbPosition.Location = new Point(124, 86);
 			cmbPosition.Name = "cmbPosition";
 			cmbPosition.Size = new Size(182, 33);
 			cmbPosition.TabIndex = 5;
@@ -95,7 +76,7 @@
 			// lblBonus
 			// 
 			lblBonus.AutoSize = true;
-			lblBonus.Location = new Point(12, 191);
+			lblBonus.Location = new Point(12, 146);
 			lblBonus.Name = "lblBonus";
 			lblBonus.Size = new Size(125, 25);
 			lblBonus.TabIndex = 6;
@@ -104,7 +85,7 @@
 			// numBonusPercent
 			// 
 			numBonusPercent.DecimalPlaces = 2;
-			numBonusPercent.Location = new Point(143, 191);
+			numBonusPercent.Location = new Point(143, 146);
 			numBonusPercent.Name = "numBonusPercent";
 			numBonusPercent.Size = new Size(180, 31);
 			numBonusPercent.TabIndex = 7;
@@ -142,8 +123,6 @@
 			Controls.Add(lblPosition);
 			Controls.Add(txtFullName);
 			Controls.Add(lblFullName);
-			Controls.Add(txtId);
-			Controls.Add(lblId);
 			FormBorderStyle = FormBorderStyle.FixedDialog;
 			MaximizeBox = false;
 			MinimizeBox = false;
@@ -156,9 +135,6 @@
 		}
 
 		#endregion
-
-		private Label lblId;
-		private TextBox txtId;
 		private Label lblFullName;
 		private TextBox txtFullName;
 		private Label lblPosition;

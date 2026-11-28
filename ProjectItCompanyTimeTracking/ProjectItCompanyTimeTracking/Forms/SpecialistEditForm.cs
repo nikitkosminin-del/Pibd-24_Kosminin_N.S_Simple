@@ -24,8 +24,6 @@ namespace ProjectItCompanyTimeTracking.Forms
 
 			if (specialist != null)
 			{
-				txtId.Text = specialist.Id.ToString();
-				txtId.ReadOnly = true;
 				txtFullName.Text = specialist.FullName;
 				cmbPosition.SelectedValue = specialist.PositionId;
 				numBonusPercent.Value = specialist.BonusPercent;

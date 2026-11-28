@@ -18,8 +18,6 @@ namespace ProjectItCompanyTimeTracking.Forms
 
 			if (position != null)
 			{
-				txtId.Text = position.Id.ToString();
-				txtId.ReadOnly = true;
 				txtTitle.Text = position.Title;
 				numBaseHourlyRate.Value = position.BaseHourlyRate;
 			}
