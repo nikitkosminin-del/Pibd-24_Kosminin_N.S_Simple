@@ -12,7 +12,7 @@ namespace ProjectItCompanyTimeTracking.Models
 		public int PositionId { get; private set; }
 		public decimal BonusPercent { get; private set; }
 
-		private Specialist()
+		protected Specialist()
 		{
 		}
 

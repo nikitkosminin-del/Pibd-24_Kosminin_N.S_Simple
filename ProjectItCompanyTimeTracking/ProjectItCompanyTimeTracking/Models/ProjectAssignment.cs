@@ -13,7 +13,7 @@ namespace ProjectItCompanyTimeTracking.Models
 		public int ProjectId { get; private set; }
 		public SpecialistRole Role { get; private set; }
 
-		private ProjectAssignment()
+		protected ProjectAssignment()
 		{
 		}
 

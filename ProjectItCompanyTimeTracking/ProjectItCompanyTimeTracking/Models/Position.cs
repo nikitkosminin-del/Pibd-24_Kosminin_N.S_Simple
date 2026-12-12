@@ -11,7 +11,7 @@ namespace ProjectItCompanyTimeTracking.Models
 		public string Title { get; private set; }
 		public decimal BaseHourlyRate { get; private set; }
 
-		private Position()
+		protected Position()
 		{
 		}
 

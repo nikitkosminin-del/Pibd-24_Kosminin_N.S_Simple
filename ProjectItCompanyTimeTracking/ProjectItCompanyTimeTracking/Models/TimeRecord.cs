@@ -13,7 +13,7 @@ namespace ProjectItCompanyTimeTracking.Models
 		public DateTime WorkDate { get; private set; }
 		public decimal Hours { get; private set; }
 
-		private TimeRecord()
+		protected TimeRecord()
 		{
 		}
 

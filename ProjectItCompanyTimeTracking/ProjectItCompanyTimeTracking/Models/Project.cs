@@ -12,7 +12,7 @@ namespace ProjectItCompanyTimeTracking.Models
 		public string Name { get; private set; }
 		public ProjectType Type { get; private set; }
 
-		private Project()
+		protected Project()
 		{
 		}
 
