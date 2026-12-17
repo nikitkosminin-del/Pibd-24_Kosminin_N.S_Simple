@@ -22,7 +22,7 @@ namespace ProjectItCompanyTimeTracking.Models
 		/// </summary>
 		public static ProjectAssignment Create(int id, int specialistId, int projectId, SpecialistRole role)
 		{
-			if (id <= 0)
+			if (id < 0)
 			{
 				throw new ArgumentException("Идентификатор назначения должен быть положительным.", nameof(id));
 			}

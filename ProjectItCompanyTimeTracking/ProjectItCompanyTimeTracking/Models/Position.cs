@@ -20,7 +20,7 @@ namespace ProjectItCompanyTimeTracking.Models
 		/// </summary>
 		public static Position Create(int id, string title, decimal baseHourlyRate)
 		{
-			if (id <= 0)
+			if (id < 0)
 			{
 				throw new ArgumentException("Идентификатор должности должен быть положительным.", nameof(id));
 			}

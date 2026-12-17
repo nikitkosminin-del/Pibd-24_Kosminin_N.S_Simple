@@ -2,6 +2,7 @@
 using System.Linq;
 using ProjectItCompanyTimeTracking.Models;
 using ProjectItCompanyTimeTracking.Repositories.Interfaces;
+using Serilog;
 
 namespace ProjectItCompanyTimeTracking.Repositories.Stubs
 {

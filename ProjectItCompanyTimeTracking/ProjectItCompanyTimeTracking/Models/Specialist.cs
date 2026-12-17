@@ -21,7 +21,7 @@ namespace ProjectItCompanyTimeTracking.Models
 		/// </summary>
 		public static Specialist Create(int id, string fullName, int positionId, decimal bonusPercent)
 		{
-			if (id <= 0)
+			if (id < 0)
 			{
 				throw new ArgumentException("Идентификатор специалиста должен быть положительным.", nameof(id));
 			}

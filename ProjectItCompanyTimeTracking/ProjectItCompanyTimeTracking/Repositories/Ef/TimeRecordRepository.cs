@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.EntityFrameworkCore;
 using ProjectItCompanyTimeTracking.Data;
 using ProjectItCompanyTimeTracking.Models;
 using ProjectItCompanyTimeTracking.Repositories.Interfaces;
+using Serilog;
 
 namespace ProjectItCompanyTimeTracking.Repositories.Ef
 {
@@ -21,7 +23,8 @@ namespace ProjectItCompanyTimeTracking.Repositories.Ef
 
 		public IReadOnlyList<TimeRecord> GetAll()
 		{
-			return _context.TimeRecords.ToList();
+			Log.Information("Получение списка записей учета времени");
+			return _context.TimeRecords.AsNoTracking().ToList();
 		}
 
 		public void Add(TimeRecord record)
@@ -33,10 +36,14 @@ namespace ProjectItCompanyTimeTracking.Repositories.Ef
 					_context.TimeRecords.Add(record);
 					_context.SaveChanges();
 					transaction.Commit();
+					Log.Information("Добавлена запись учета времени: Специалист {SpecialistId}, Проект {ProjectId}, Дата {Date}, Часы {Hours}",
+						record.SpecialistId, record.ProjectId, record.WorkDate, record.Hours);
 				}
-				catch
+				catch (Exception ex)
 				{
 					transaction.Rollback();
+					Log.Error(ex, "Ошибка при добавлении записи учета времени: Специалист {SpecialistId}, Проект {ProjectId}",
+						record.SpecialistId, record.ProjectId);
 					throw;
 				}
 			}

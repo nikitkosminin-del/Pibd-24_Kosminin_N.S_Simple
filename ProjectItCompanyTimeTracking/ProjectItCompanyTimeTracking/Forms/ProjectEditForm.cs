@@ -43,9 +43,7 @@ namespace ProjectItCompanyTimeTracking.Forms
 					return;
 				}
 
-				int id = Project != null
-					? Project.Id
-					: new Random().Next(1, int.MaxValue);
+				int id = Project != null ? Project.Id : 0;
 
 				var selectedType = (ProjectType)cmbType.SelectedItem;
 

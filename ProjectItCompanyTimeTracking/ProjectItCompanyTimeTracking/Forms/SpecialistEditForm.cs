@@ -48,9 +48,7 @@ namespace ProjectItCompanyTimeTracking.Forms
 					return;
 				}
 
-				int id = Specialist != null
-					? Specialist.Id
-					: new Random().Next(1, int.MaxValue);
+				int id = Specialist != null ? Specialist.Id : 0;
 
 				int positionId = (int)cmbPosition.SelectedValue;
 

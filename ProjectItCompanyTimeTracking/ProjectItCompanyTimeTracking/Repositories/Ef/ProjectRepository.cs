@@ -1,8 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using Microsoft.EntityFrameworkCore;
 using ProjectItCompanyTimeTracking.Data;
 using ProjectItCompanyTimeTracking.Models;
 using ProjectItCompanyTimeTracking.Repositories.Interfaces;
+using Serilog;
 
 namespace ProjectItCompanyTimeTracking.Repositories.Ef
 {
@@ -20,33 +23,68 @@ namespace ProjectItCompanyTimeTracking.Repositories.Ef
 
 		public IReadOnlyList<Project> GetAll()
 		{
-			return _context.Projects.ToList();
+			Log.Information("Получение списка проектов");
+			return _context.Projects.AsNoTracking().ToList();
 		}
 
 		public Project GetById(int id)
 		{
-			return _context.Projects.FirstOrDefault(p => p.Id == id);
+			Log.Information("Получение проекта с Id = {Id}", id);
+			return _context.Projects.AsNoTracking().FirstOrDefault(p => p.Id == id);
 		}
 
 		public void Add(Project project)
 		{
-			_context.Projects.Add(project);
-			_context.SaveChanges();
+			try
+			{
+				_context.Projects.Add(project);
+				_context.SaveChanges();
+				Log.Information("Добавлен проект: {Name}, тип: {Type}", project.Name, project.Type);
+			}
+			catch (Exception ex)
+			{
+				Log.Error(ex, "Ошибка при добавлении проекта: {Name}", project.Name);
+				throw;
+			}
 		}
 
 		public void Update(Project project)
 		{
-			_context.Projects.Update(project);
-			_context.SaveChanges();
+			try
+			{
+				var tracked = _context.Projects.Local.FirstOrDefault(p => p.Id == project.Id);
+				if (tracked != null)
+				{
+					_context.Entry(tracked).State = EntityState.Detached;
+				}
+
+				_context.Projects.Update(project);
+				_context.SaveChanges();
+				Log.Information("Обновлён проект с Id = {Id}: {Name}", project.Id, project.Name);
+			}
+			catch (Exception ex)
+			{
+				Log.Error(ex, "Ошибка при обновлении проекта с Id = {Id}", project.Id);
+				throw;
+			}
 		}
 
 		public void Delete(int id)
 		{
-			var project = GetById(id);
-			if (project != null)
+			try
 			{
-				_context.Projects.Remove(project);
-				_context.SaveChanges();
+				var project = _context.Projects.FirstOrDefault(p => p.Id == id);
+				if (project != null)
+				{
+					_context.Projects.Remove(project);
+					_context.SaveChanges();
+					Log.Information("Удалён проект с Id = {Id}: {Name}", id, project.Name);
+				}
+			}
+			catch (Exception ex)
+			{
+				Log.Error(ex, "Ошибка при удалении проекта с Id = {Id}", id);
+				throw;
 			}
 		}
 	}
