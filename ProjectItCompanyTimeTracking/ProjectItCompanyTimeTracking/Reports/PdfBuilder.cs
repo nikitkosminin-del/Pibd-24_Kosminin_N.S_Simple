@@ -1,6 +1,7 @@
 ﻿using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Shapes.Charts;
 using MigraDoc.Rendering;
+using PdfSharp;
 
 namespace ProjectItCompanyTimeTracking.Reports
 {
@@ -59,6 +60,7 @@ namespace ProjectItCompanyTimeTracking.Reports
 		{
 			var renderer = new PdfDocumentRenderer();
 			renderer.Document = _document;
+			PdfSharpLicense.SetAgplLicense();
 			renderer.RenderDocument();
 			renderer.PdfDocument.Save(filePath);
 		}

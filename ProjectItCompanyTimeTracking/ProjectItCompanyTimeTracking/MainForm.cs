@@ -60,10 +60,30 @@ namespace ProjectItCompanyTimeTracking
 			form.ShowDialog();
 		}
 
-		private void menuReports_Click(object sender, EventArgs e)
+
+		private void menuWordReport_Click(object sender, EventArgs e)
 		{
-			MessageBox.Show("Раздел отчетов находится в разработке.", "Отчеты",
-				MessageBoxButtons.OK, MessageBoxIcon.Information);
+			var positionRepository = _container.Resolve<IPositionRepository>();
+			var specialistRepository = _container.Resolve<ISpecialistRepository>();
+			var projectRepository = _container.Resolve<IProjectRepository>();
+			var form = new WordReportForm(positionRepository, specialistRepository, projectRepository);
+			form.ShowDialog();
+		}
+
+		private void menuExcelReport_Click(object sender, EventArgs e)
+		{
+			var timeRecordRepository = _container.Resolve<ITimeRecordRepository>();
+			var specialistRepository = _container.Resolve<ISpecialistRepository>();
+			var form = new ExcelReportForm(timeRecordRepository, specialistRepository);
+			form.ShowDialog();
+		}
+
+		private void menuPdfReport_Click(object sender, EventArgs e)
+		{
+			var timeRecordRepository = _container.Resolve<ITimeRecordRepository>();
+			var specialistRepository = _container.Resolve<ISpecialistRepository>();
+			var form = new PdfReportForm(timeRecordRepository, specialistRepository);
+			form.ShowDialog();
 		}
 	}
 }
