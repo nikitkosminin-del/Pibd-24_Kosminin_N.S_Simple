@@ -39,19 +39,26 @@ namespace ProjectItCompanyTimeTracking.Reports
 			var series = chart.SeriesCollection.AddSeries();
 			series.Name = title;
 
-			// 1. Добавляем ТОЛЬКО числовые значения
+			// 1. Добавляем числовые значения
 			foreach (var (label, value) in data)
 			{
 				series.Add(value);
 			}
 
-			// 2. Подписи (категории) добавляем через XValues
+			// 2. Добавляем подписи (категории)
 			var xSeries = chart.XValues.AddXSeries();
 			foreach (var (label, value) in data)
 			{
 				xSeries.Add(label);
 			}
 
+			// 3. Добавляем легенду справа от диаграммы
+			var legend = chart.RightArea.AddLegend();
+			legend.Format.Font.Size = 8; // размер шрифта легенды
+			legend.LineFormat.Color = Colors.DarkGray;
+			legend.LineFormat.Width = Unit.FromPoint(1);
+
+			// 4. Настраиваем отображение процентов на секторах
 			chart.DataLabel.Type = DataLabelType.Percent;
 			chart.DataLabel.Position = DataLabelPosition.OutsideEnd;
 		}

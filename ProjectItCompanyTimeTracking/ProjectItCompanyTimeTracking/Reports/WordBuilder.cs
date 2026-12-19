@@ -19,6 +19,28 @@ namespace ProjectItCompanyTimeTracking.Reports
 			_body = new Body();
 		}
 
+		public void AddMainTitle(string text)
+		{
+			var paragraphProperties = new ParagraphProperties(
+				new Justification { Val = JustificationValues.Center }
+			);
+
+			var runProperties = new RunProperties(
+				new Bold(),
+				new FontSize { Val = "36" } // 36 half-points = 18 pt
+			);
+
+			var paragraph = new Paragraph(
+				paragraphProperties,
+				new Run(
+					runProperties,
+					new Text(text)
+				)
+			);
+
+			_body.Append(paragraph);
+		}
+
 		public void AddTitle(string text)
 		{
 			var paragraph = new Paragraph(
@@ -38,6 +60,8 @@ namespace ProjectItCompanyTimeTracking.Reports
 		public void AddTable<T>(IEnumerable<T> data, string[] headers, Func<T, string[]> rowSelector)
 		{
 			var table = new Table();
+
+			// Настройки таблицы: границы + ширина 100% (растягивание по странице)
 			var tableProperties = new TableProperties(
 				new TableBorders(
 					new TopBorder { Val = BorderValues.Single },
@@ -46,10 +70,12 @@ namespace ProjectItCompanyTimeTracking.Reports
 					new RightBorder { Val = BorderValues.Single },
 					new InsideHorizontalBorder { Val = BorderValues.Single },
 					new InsideVerticalBorder { Val = BorderValues.Single }
-				)
+				),
+				new TableWidth { Width = "5000", Type = TableWidthUnitValues.Pct } // 5000 = 100% (50 * 100)
 			);
 			table.AppendChild(tableProperties);
 
+			// Заголовочная строка
 			var headerRow = new TableRow();
 			foreach (var header in headers)
 			{
@@ -57,6 +83,7 @@ namespace ProjectItCompanyTimeTracking.Reports
 			}
 			table.Append(headerRow);
 
+			// Строки данных
 			foreach (var item in data)
 			{
 				var row = new TableRow();

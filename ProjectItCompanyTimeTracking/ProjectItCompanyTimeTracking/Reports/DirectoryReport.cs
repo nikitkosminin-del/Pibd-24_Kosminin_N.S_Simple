@@ -27,6 +27,8 @@ namespace ProjectItCompanyTimeTracking.Reports
 			{
 				var builder = new WordBuilder();
 
+				builder.AddMainTitle("Отчёт по справочникам");
+
 				if (includePositions)
 				{
 					var positions = _positionRepository.GetAll().ToList();

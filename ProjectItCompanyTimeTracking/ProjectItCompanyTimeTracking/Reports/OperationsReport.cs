@@ -18,12 +18,17 @@ namespace ProjectItCompanyTimeTracking.Reports
 			_specialistRepository = specialistRepository;
 		}
 
-		public void Generate(string filePath, DateTime from, DateTime to)
+		public void Generate(string filePath, DateTime from, DateTime to, int? specialistId = null)
 		{
 			try
 			{
+				var fromDate = from.Date;
+				var toDate = to.Date.AddDays(1).AddTicks(-1);
+
+				// LINQ: фильтрация по дате и (опционально) по специалисту
 				var records = _timeRecordRepository.GetAll()
-					.Where(r => r.WorkDate >= from && r.WorkDate <= to)
+					.Where(r => r.WorkDate >= fromDate && r.WorkDate <= toDate)
+					.Where(r => specialistId == null || r.SpecialistId == specialistId)
 					.ToList();
 
 				var specialists = _specialistRepository.GetAll().ToDictionary(s => s.Id, s => s.FullName);
@@ -38,12 +43,13 @@ namespace ProjectItCompanyTimeTracking.Reports
 					Hours = r.Hours
 				}).ToList();
 
-				builder.AddTable(rows,
-					new[] { "Специалист", "Дата", "Часы" },
-					r => new object[] { r.Specialist, r.Date, r.Hours });
-
 				var totalHours = rows.Sum(r => r.Hours);
-				builder.AddText($"Итого часов: {totalHours:F2}");
+
+				builder.AddTable(
+					rows,
+					new[] { "Специалист", "Дата", "Часы" },
+					r => new object[] { r.Specialist, r.Date, r.Hours },
+					new object[] { "", totalHours.ToString("F2") });
 
 				builder.Save(filePath);
 				Log.Information("Сформирован Excel-отчёт: {FilePath}", filePath);
