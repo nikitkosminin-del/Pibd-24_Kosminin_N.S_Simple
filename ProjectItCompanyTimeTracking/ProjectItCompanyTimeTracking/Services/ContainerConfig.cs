@@ -1,6 +1,8 @@
 ﻿using Autofac;
+using Microsoft.EntityFrameworkCore;
+using ProjectItCompanyTimeTracking.Data;
+using ProjectItCompanyTimeTracking.Repositories.Ef;
 using ProjectItCompanyTimeTracking.Repositories.Interfaces;
-using ProjectItCompanyTimeTracking.Repositories.Stubs;
 
 namespace ProjectItCompanyTimeTracking.Services
 {
@@ -16,11 +18,25 @@ namespace ProjectItCompanyTimeTracking.Services
 		{
 			var builder = new ContainerBuilder();
 
-			builder.RegisterType<PositionRepositoryStub>().As<IPositionRepository>().SingleInstance();
-			builder.RegisterType<SpecialistRepositoryStub>().As<ISpecialistRepository>().SingleInstance();
-			builder.RegisterType<ProjectRepositoryStub>().As<IProjectRepository>().SingleInstance();
-			builder.RegisterType<ProjectAssignmentRepositoryStub>().As<IProjectAssignmentRepository>().SingleInstance();
-			builder.RegisterType<TimeRecordRepositoryStub>().As<ITimeRecordRepository>().SingleInstance();
+			// 1. Регистрация DbContext (строка подключения к LocalDB)
+			// ВАЖНО: Если используешь PostgreSQL, замени UseSqlServer на UseNpgsql
+			var connectionString = "Host=localhost;Port=5432;Database=127.0.0.1;Username=postgres;Password=admin;";
+
+			builder.Register(c =>
+			{
+				var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
+				optionsBuilder.UseNpgsql(connectionString);
+				return new AppDbContext(optionsBuilder.Options);
+			}).InstancePerDependency();
+			// InstancePerDependency означает: создавать новый контекст при каждом запросе.
+			// Это правильно для Windows Forms, чтобы не держать одно соединение открытым.
+
+			// 2. Регистрация репозиториев (теперь используем EF-версии, а не заглушки)
+			builder.RegisterType<PositionRepository>().As<IPositionRepository>().InstancePerDependency();
+			builder.RegisterType<SpecialistRepository>().As<ISpecialistRepository>().InstancePerDependency();
+			builder.RegisterType<ProjectRepository>().As<IProjectRepository>().InstancePerDependency();
+			builder.RegisterType<ProjectAssignmentRepository>().As<IProjectAssignmentRepository>().InstancePerDependency();
+			builder.RegisterType<TimeRecordRepository>().As<ITimeRecordRepository>().InstancePerDependency();
 
 			return builder.Build();
 		}

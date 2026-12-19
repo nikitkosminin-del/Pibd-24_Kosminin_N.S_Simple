@@ -13,7 +13,7 @@ namespace ProjectItCompanyTimeTracking.Models
 		public DateTime WorkDate { get; private set; }
 		public decimal Hours { get; private set; }
 
-		private TimeRecord()
+		protected TimeRecord()
 		{
 		}
 
@@ -22,7 +22,7 @@ namespace ProjectItCompanyTimeTracking.Models
 		/// </summary>
 		public static TimeRecord Create(int id, int specialistId, int projectId, DateTime workDate, decimal hours)
 		{
-			if (id <= 0)
+			if (id < 0)
 			{
 				throw new ArgumentException("Идентификатор записи должен быть положительным.", nameof(id));
 			}

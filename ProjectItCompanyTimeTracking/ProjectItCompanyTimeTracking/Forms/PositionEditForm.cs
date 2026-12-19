@@ -27,9 +27,7 @@ namespace ProjectItCompanyTimeTracking.Forms
 		{
 			try
 			{
-				int id = Position != null
-					? Position.Id
-					: new Random().Next(1, int.MaxValue);
+				int id = Position != null ? Position.Id : 0;
 
 				var created = Position.Create(id, txtTitle.Text, numBaseHourlyRate.Value);
 				Position = created;

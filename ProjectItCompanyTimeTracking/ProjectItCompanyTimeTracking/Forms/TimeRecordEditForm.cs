@@ -54,7 +54,7 @@ namespace ProjectItCompanyTimeTracking.Forms
 					return;
 				}
 
-				int id = new Random().Next(1, int.MaxValue);
+				int id = 0; // Записи учета времени только создаются
 				int specialistId = (int)cmbSpecialist.SelectedValue;
 				int projectId = (int)cmbProject.SelectedValue;
 				DateTime workDate = dtpWorkDate.Value;

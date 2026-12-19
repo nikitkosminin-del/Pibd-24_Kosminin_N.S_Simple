@@ -12,7 +12,7 @@ namespace ProjectItCompanyTimeTracking.Models
 		public string Name { get; private set; }
 		public ProjectType Type { get; private set; }
 
-		private Project()
+		protected Project()
 		{
 		}
 
@@ -21,7 +21,7 @@ namespace ProjectItCompanyTimeTracking.Models
 		/// </summary>
 		public static Project Create(int id, string name, ProjectType type)
 		{
-			if (id <= 0)
+			if (id < 0)
 			{
 				throw new ArgumentException("Идентификатор проекта должен быть положительным.", nameof(id));
 			}

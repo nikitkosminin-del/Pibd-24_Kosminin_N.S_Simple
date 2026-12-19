@@ -81,7 +81,7 @@ namespace ProjectItCompanyTimeTracking.Forms
 					selectedRole |= (SpecialistRole)item;
 				}
 
-				int id = new Random().Next(1, int.MaxValue);
+				int id = 0; // Для новой записи всегда 0, при редактировании мы ее не редактируем
 				int specialistId = (int)cmbSpecialist.SelectedValue;
 				int projectId = (int)cmbProject.SelectedValue;
 
