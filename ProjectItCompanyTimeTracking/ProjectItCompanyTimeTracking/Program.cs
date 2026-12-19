@@ -10,6 +10,8 @@ namespace ProjectItCompanyTimeTracking
 		[STAThread]
 		static void Main()
 		{
+			AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
 			Log.Logger = new LoggerConfiguration()
 				.MinimumLevel.Information()
 				.WriteTo.Console()

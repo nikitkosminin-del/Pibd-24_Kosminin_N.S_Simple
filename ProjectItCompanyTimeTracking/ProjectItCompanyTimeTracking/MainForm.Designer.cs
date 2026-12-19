@@ -37,6 +37,9 @@
 			menuAssignments = new ToolStripMenuItem();
 			menuTimeRecords = new ToolStripMenuItem();
 			menuReports = new ToolStripMenuItem();
+			menuWordReport = new ToolStripMenuItem();
+			menuExcelReport = new ToolStripMenuItem();
+			menuPdfReport = new ToolStripMenuItem();
 			menuStripMain.SuspendLayout();
 			SuspendLayout();
 			// 
@@ -101,10 +104,31 @@
 			// 
 			// menuReports
 			// 
+			menuReports.DropDownItems.AddRange(new ToolStripItem[] { menuWordReport, menuExcelReport, menuPdfReport });
 			menuReports.Name = "menuReports";
 			menuReports.Size = new Size(88, 29);
 			menuReports.Text = "Отчёты";
-			menuReports.Click += menuReports_Click;
+			// 
+			// menuWordReport
+			// 
+			menuWordReport.Name = "menuWordReport";
+			menuWordReport.Size = new Size(289, 34);
+			menuWordReport.Text = "Справочники в Word";
+			menuWordReport.Click += menuWordReport_Click;
+			// 
+			// menuExcelReport
+			// 
+			menuExcelReport.Name = "menuExcelReport";
+			menuExcelReport.Size = new Size(289, 34);
+			menuExcelReport.Text = "Операции в Excel";
+			menuExcelReport.Click += menuExcelReport_Click;
+			// 
+			// menuPdfReport
+			// 
+			menuPdfReport.Name = "menuPdfReport";
+			menuPdfReport.Size = new Size(289, 34);
+			menuPdfReport.Text = "Диаграмма в PDF";
+			menuPdfReport.Click += menuPdfReport_Click;
 			// 
 			// MainForm
 			// 
@@ -133,5 +157,8 @@
 		private ToolStripMenuItem menuAssignments;
 		private ToolStripMenuItem menuTimeRecords;
 		private ToolStripMenuItem menuReports;
+		private ToolStripMenuItem menuWordReport;
+		private ToolStripMenuItem menuExcelReport;
+		private ToolStripMenuItem menuPdfReport;
 	}
 }
